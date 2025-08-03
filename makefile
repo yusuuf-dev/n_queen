@@ -1,6 +1,6 @@
 CC= gcc -g
 FLAGS = -Wall -Wextra -Werror
-SRC = n_queen.c get_queens.c ft_putstr.c ft_memset.c ft_atoi.c put_queens.c
+SRC = n_queen.c generate_board.c ft_putstr.c ft_memset.c ft_atoi.c put_queens.c
 OBJ = $(SRC:.c=.o)
 NAME = a.out
 

@@ -6,7 +6,7 @@
 /*   By: yoel-you <yoel-you@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/02 17:57:22 by yoel-you          #+#    #+#             */
-/*   Updated: 2025/08/02 19:24:02 by yoel-you         ###   ########.fr       */
+/*   Updated: 2025/08/03 12:11:43 by yoel-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 int     valid_track(char **map, int y, int x)
 {
     int    i;
-    // int    j;
+    int    j;
 
     // check on x direction
     i = x;
@@ -52,50 +52,72 @@ int     valid_track(char **map, int y, int x)
     }
 
     // check on same postion both
-    // i = y;
-    // j = x;
-    // while (map[i] && map[i][j])
-    // {
-    //     i++;
-    //     j++;
-    //     if (map[i][j] == 'k')
-    //         return (0);
-    // }
+    i = y;
+    j = x;
+    while (map[i] && map[i][j])
+    {
+        i++;
+        j++;
+        if (map[i] && map[i][j] == 'k')
+            return (0);
+    }
     
-    // i = y;
-    // j = x;
-    // while (i > 0 && j > 0)
-    // {
-    //     i--;
-    //     j--;
-    //     if (map[i][j] == 'k')
-    //         return (0);
-    // }
+    i = y;
+    j = x;
+    while (i > 0 && j > 0)
+    {
+        i--;
+        j--;
+        if (map[i] && map[i][j] == 'k')
+            return (0);
+    }
+
+
+    i = y;
+    j = x;
+    while (i > 0 && map[i][j])
+    {
+        i--;
+        j++;
+        if (map[i] && map[i][j] == 'k')
+            return (0);
+    }
+    
+    i = y;
+    j = x;
+    while (i > 0 && map[i][j])
+    {
+        i--;
+        j++;
+        if (map[i] && map[i][j] == 'k')
+            return (0);
+    }
     
     return (1);
 }
 
-int     flood_fill(char **map, int y, int x)
+void     recursive(char **map, int y ,int x ,int  nb)
 {
-    int index;
-
-    index = 0;
-    if (map[y][x] == '0' && valid_track(map,y,x))
+    int     i;
+    
+    if (y == nb)
+        return;
+    i = 0;
+    while (x + i < nb)
     {
-        map[y][x] = 'k';
-        return (1);
+        if (valid_track(map,y,x + i))
+        {
+            map[y][x + i] = 'k';
+            break;
+        }
+        i++;
     }
-    else
-        return (0);
-    /*if (map[y][x + 1])
-        index += flood_fill(map,y,x + 1);
-    if (x > 0 && map[y][x + 1] == '0')
-        index += flood_fill(map,y,x - 1);
-    if (map[y + 1] )
-        index += flood_fill(map,y + 1,x);
-    if (y > 0 && map[y][x + 1] == '0')
-        index += flood_fill(map,y -1,x);*/
-    return(index);
+    i = 0;
+    while (i < nb)
+    {
+        recursive(map,y+1,i,nb);
+        i++;
+    }
 }
 
 void    reset_map(char **map, int nb)
@@ -116,32 +138,49 @@ void    reset_map(char **map, int nb)
     }
 }
 
-void    put_queens(char **map, int nb)
+int     count_queens(char **map)
 {
+    int     count;
     int     i;
     int     j;
-    int     res;
 
+    count = 0;
     i = 0;
-    res = 0;
     while (map[i])
     {
         j = 0;
         while (map[i][j])
         {
-            if (flood_fill(map,i,j))
-            {
-                res++;
-                break;
-            }
-            /*if (res == nb)
-                break;
-            else
-                reset_map(map,nb);*/
+            if (map[i][j] == 'k')
+                count++;
             j++;
         }
-        if (res == nb)
+        i++;
+    }
+    return (count);
+}
+
+void    put_queens(char **map, int nb)
+{
+    int     i;
+    int     j;
+
+    i = 0;
+    j = 0;
+    while(map[i])
+    {
+        recursive(map,i,j,nb);
+        if (count_queens(map) == nb)
             break;
+        else
+        {
+            j++;
+            if (j == nb)
+                return;
+            reset_map(map,nb);
+            i = 0;
+            continue;
+        }
         i++;
     }
 }

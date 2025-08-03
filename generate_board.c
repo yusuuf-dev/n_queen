@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   get_queens.c                                       :+:      :+:    :+:   */
+/*   generate_board.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: yoel-you <yoel-you@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/02 16:33:23 by yoel-you          #+#    #+#             */
-/*   Updated: 2025/08/02 18:53:50 by yoel-you         ###   ########.fr       */
+/*   Updated: 2025/08/03 11:43:49 by yoel-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,29 +37,30 @@ static char **init_matrix(int nb)
         }
         i++;
     }
-    i = 0;
-    while (i < nb)
-    {
-        ft_memset(arr[i],0,sizeof(arr[i]));
-        int j = 0;
-        while (j < nb)
-        {
-            arr[i][j] = '0';
-            j++;
-        }
-        i++;
-    }
-    arr[i] = NULL;
     return (arr);    
 }
 
-char    **get_queens(int nb)
+char    **generate_board(int nb)
 {
     char    **map;
-
+    int     i;
+    int     j;
 
     map = init_matrix(nb);
     if (!map)
         return (NULL);
+    i = 0;
+    while (i < nb)
+    {
+        ft_memset(map[i],0,sizeof(map[i]));
+        j = 0;
+        while (j < nb)
+        {
+            map[i][j] = '0';
+            j++;
+        }
+        i++;
+    }
+    map[i] = NULL;
     return (map);    
 }
